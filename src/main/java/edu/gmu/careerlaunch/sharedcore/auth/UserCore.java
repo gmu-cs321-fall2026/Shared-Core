@@ -1,9 +1,7 @@
 package edu.gmu.careerlaunch.sharedcore.auth;
-//Or: package edu.gmu.careerlaunch.sharedcore.registration.entity (By Claude); IDW
 
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Email;
-//import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 import jakarta.persistence.*;
@@ -16,8 +14,8 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-//This class represents the database table for each user
 
+//This class represents the database table for each user
 public class UserCore {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

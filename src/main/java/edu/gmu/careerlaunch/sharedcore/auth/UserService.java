@@ -1,8 +1,5 @@
 package edu.gmu.careerlaunch.sharedcore.auth;
-//Claude: package edu.gmu.careerlaunch.sharedcore.registration.service; IDW
 
-// import edu.gmu.careerlaunch.sharedcore.registration.entity.UserCore; //IDW
-// import edu.gmu.careerlaunch.sharedcore.registration.repository.UserRepository; //IDW
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -36,5 +33,3 @@ public class UserService {
         return passwordEncoder.matches(rawPassword, encodedPassword); //IDW
     }
 }
-
-//Uncomment every line of code later for debugging
