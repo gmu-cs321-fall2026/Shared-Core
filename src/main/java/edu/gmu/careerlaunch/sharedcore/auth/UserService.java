@@ -1,8 +1,5 @@
 package edu.gmu.careerlaunch.sharedcore.auth;
-//Claude: package edu.gmu.careerlaunch.sharedcore.registration.service; IDW
 
-// import edu.gmu.careerlaunch.sharedcore.registration.entity.UserCore; //IDW
-// import edu.gmu.careerlaunch.sharedcore.registration.repository.UserRepository; //IDW
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,20 +10,19 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
     
-    private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(); //IDW
+    private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public UserCore registerUser(UserCore user) {
         // Check if email already exists
-        //if (userRepository.existsByEmail(user.getEmail())) { //IDW
-        //    throw new IllegalArgumentException("Email already exists");
-        //}
+        if (userRepository.existsByEmail(user.getEmail())) {
+            throw new IllegalArgumentException("Email already exists");
+        }
         
         // Encrypt password
-        //user.setPassword(passwordEncoder.encode(user.getPassword())); //IDW
-        //user.setPassword(passwordEncoder.encode("12345"));
-
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        
         // Save user to database
-        return userRepository.save(user); //IDW
+        return userRepository.save(user);
     }
 
     public UserCore getUserByEmail(String email) {
@@ -34,8 +30,6 @@ public class UserService {
     }
     
     public boolean validatePassword(String rawPassword, String encodedPassword) {
-        return passwordEncoder.matches(rawPassword, encodedPassword); //IDW
+        return passwordEncoder.matches(rawPassword, encodedPassword);
     }
 }
-
-//Uncomment every line of code later for debugging
