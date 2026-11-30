@@ -14,12 +14,12 @@ public class UserService {
 
     public UserCore registerUser(UserCore user) {
         // Check if email already exists
-        if (userRepository.existsByEmail(user.getEmail())) {
-            throw new IllegalArgumentException("Email already exists");
-        }
+      //  if (userRepository.existsByEmail(user.getEmail())) {
+      //      throw new IllegalArgumentException("Email already exists");
+      //  }
         
         // Encrypt password
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+      //  user.setPassword(passwordEncoder.encode(user.getPassword()));
         
         // Save user to database
         return userRepository.save(user);

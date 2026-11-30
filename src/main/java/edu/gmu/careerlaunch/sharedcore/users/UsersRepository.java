@@ -39,4 +39,10 @@ public class UsersRepository {
         String sql = "UPDATE users SET first_name = ?, last_name = ? WHERE email = ?";
         return jdbcTemplate.update(sql, first_name, last_name, email);
     }
+
+    public int removeUserByEmail(String email)
+    {
+        String sql = "DELETE FROM users WHERE email = ?";
+        return jdbcTemplate.update(sql, email);
+    }
 }
