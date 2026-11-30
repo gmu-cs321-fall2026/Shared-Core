@@ -30,12 +30,12 @@ jobs:
           - 5432:5432
 
     env:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/careerlaunch
+      #SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/careerlaunch
       SPRING_DATASOURCE_USERNAME: sharedcore 
       SPRING_DATASOURCE_PASSWORD: shcor
-      POSTGRES_DB: careerlaunch
-      DB_HOST: 127.0.0.1
-      DB_PORT: "5432"
+      # POSTGRES_DB: careerlaunch
+      # DB_HOST: 127.0.0.1
+      # DB_PORT: "5432"
       JWT_SECRET: ci-test-secret-that-is-at-least-32-characters
     steps:
     - name: Check out the code
