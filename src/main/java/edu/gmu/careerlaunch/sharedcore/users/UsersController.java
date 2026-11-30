@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -52,5 +53,12 @@ public class UsersController
     public int changeUserDisplayName(@RequestParam String email, @RequestBody Map<String, String> names) 
     {   
         return usersRepository.changeUserDisplayName(names.get("first_name"), names.get("last_name"), email);
+    }
+
+    @DeleteMapping("/users")
+    @ResponseBody 
+    public int removeUserByEmail(@RequestParam String email)
+    {
+        return usersRepository.removeUserByEmail(email);
     }
 }
