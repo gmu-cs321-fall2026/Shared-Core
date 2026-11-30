@@ -1,5 +1,4 @@
 package edu.gmu.careerlaunch.sharedcore.auth;
-//Claude: package edu.gmu.careerlaunch.sharedcore.registration.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -11,6 +10,7 @@ import jakarta.validation.constraints.Size;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+
 //Handles registration requests
 public class UserRegistrationDTO {
     @NotBlank(message = "Email is required")
