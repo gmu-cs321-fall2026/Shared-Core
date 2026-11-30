@@ -19,6 +19,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    # This was the reason we were having localhost:5432 failures. PostgreSQL and other
+    # external connections need to be created as services in the ci.yml file.
+    # Since we're running on a fresh machine, we have to specify the Docker container
+    # to host our database during pipeline checks.
     services:
       postgres:
         image: postgres:16
