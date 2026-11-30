@@ -10,19 +10,19 @@ public class UserService {
     @Autowired
     private UserRepository userRepository;
     
-    private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(); //IDW
+    private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public UserCore registerUser(UserCore user) {
         // Check if email already exists
-        if (userRepository.existsByEmail(user.getEmail())) { //IDW
+        if (userRepository.existsByEmail(user.getEmail())) {
             throw new IllegalArgumentException("Email already exists");
         }
         
         // Encrypt password
-        user.setPassword(passwordEncoder.encode(user.getPassword())); //IDW
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         
         // Save user to database
-        return userRepository.save(user); //IDW
+        return userRepository.save(user);
     }
 
     public UserCore getUserByEmail(String email) {
@@ -30,6 +30,6 @@ public class UserService {
     }
     
     public boolean validatePassword(String rawPassword, String encodedPassword) {
-        return passwordEncoder.matches(rawPassword, encodedPassword); //IDW
+        return passwordEncoder.matches(rawPassword, encodedPassword);
     }
 }
