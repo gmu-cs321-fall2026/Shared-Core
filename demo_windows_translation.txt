@@ -1,0 +1,54 @@
+STEP 0
+docker compose up -d
+docker compose exec db psql -U sharedcore -d careerlaunch -c "DELETE FROM users WHERE email='demo.student@gmu.edu';"
+mvnw.cmd spring-boot:run
+
+STEP 1
+docker compose exec db psql -U sharedcore -d careerlaunch -c "\dt"
+docker compose exec db psql -U sharedcore -d careerlaunch -c "SELECT u.email, u.role, p.full_name, left(u.password_hash, 15) AS hash_start FROM users u JOIN profiles p ON p.user_id = u.id;"
+
+STEP 1B
+docker compose exec -it db psql -U sharedcore -d careerlaunch
+
+QUERIES:
+SELECT u.role, count(*) AS accounts
+FROM users u
+GROUP BY u.role
+ORDER BY accounts DESC;
+
+SELECT p.full_name, p.employer, p.job_title,
+       p.extensions -> 'mentor_matching' -> 'guidance_areas' AS can_help_with
+FROM users u JOIN profiles p ON p.user_id = u.id
+WHERE u.role = 'mentor'
+  AND p.extensions -> 'mentor_matching' -> 'industries' ? 'finance'
+  AND u.status = 'active'
+ORDER BY p.full_name;
+
+SELECT type, message, CASE WHEN is_read THEN '' ELSE 'NEW' END AS unread, created_at
+FROM notifications
+WHERE user_id = '00000000-0000-0000-0000-000000000003'
+ORDER BY created_at DESC;
+
+STEP 2
+curl.exe -s http://localhost:8080/health -w "\n  HTTP %{http_code}\n"
+
+STEP 3
+curl.exe -s -X POST http://localhost:8080/auth/register -H "Content-Type: application/json" -d "{\"email\":\"demo.student@gmu.edu\",\"password\":\"DemoPass2026\",\"fullName\":\"Demo Student\",\"gradYear\":2027,\"major\":\"Computer Science\"}" -w "\n  HTTP %{http_code}\n"
+
+docker compose exec db psql -U sharedcore -d careerlaunch -c "WITH new_user AS (INSERT INTO users (email, password_hash, first_name, last_name, role) VALUES (lower(trim('demo.student@gmu.edu')), crypt('DemoPass2026', gen_salt('bf', 10)), 'Demo', 'Student', 'student') RETURNING id, email, role), new_profile AS (INSERT INTO profiles (user_id, full_name, grad_year, major) SELECT id, 'Demo Student', 2027, 'Computer Science' FROM new_user RETURNING user_id) SELECT u.id, u.email, u.role FROM new_user u JOIN new_profile p ON p.user_id = u.id;"
+
+STEP 4 - LOGIN
+curl.exe -s -X POST http://localhost:8080/auth/login -H "Content-Type: application/json" -d "{\"email\":\"demo.student@gmu.edu\",\"password\":\"DemoPass2026\"}" -w "\n  HTTP %{http_code}\n"
+
+/set TOKEN=(copy and paste the returned value here)
+
+STEP 5
+curl.exe -s http://localhost:8080/auth/validate -H "Authorization: Bearer %TOKEN%" -w "\n  HTTP %{http_code}\n"
+
+STEP 6
+curl.exe -s -X POST http://localhost:8080/auth/login -H "Content-Type: application/json" -d "{\"email\":\"demo.student@gmu.edu\",\"password\":\"wrong123\"}" -w "\n  HTTP %{http_code}\n"
+
+curl.exe -s http://localhost:8080/auth/validate -H "Authorization: Bearer %TOKEN%x" -w "\n  HTTP %{http_code}\n"
+
+docker compose exec db psql -U sharedcore -d careerlaunch -c "UPDATE users SET status='suspended' WHERE email='demo.student@gmu.edu';"
+curl.exe -s http://localhost:8080/auth/validate -H "Authorization: Bearer %TOKEN%" -w "\n  HTTP %{http_code}\n"

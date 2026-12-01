@@ -1,8 +1,6 @@
 package edu.gmu.careerlaunch.sharedcore.auth;
 
 import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,7 +25,7 @@ public class AuthRepository {
     /** Turns one database row into an AuthUser. */
     private static final RowMapper<AuthUser> ROW = (ResultSet rs, int rowNum) -> new AuthUser(
             rs.getObject("id", UUID.class),
-            toList(rs.getArray("roles")),
+            List.of(rs.getString("role")),
             rs.getString("status"));
 
     /**
@@ -37,7 +35,7 @@ public class AuthRepository {
      */
     public Optional<AuthUser> findByEmailAndPassword(String email, String password) {
         List<AuthUser> rows = jdbc.query("""
-                SELECT id, roles, status
+                SELECT id, role, status
                 FROM users
                 WHERE lower(email) = lower(?)
                   AND password_hash = crypt(?, password_hash)
@@ -48,15 +46,8 @@ public class AuthRepository {
     /** Validation: looks up the user's CURRENT roles and status (they may have changed since login). */
     public Optional<AuthUser> findById(UUID id) {
         List<AuthUser> rows = jdbc.query(
-                "SELECT id, roles, status FROM users WHERE id = ?", ROW, id);
+                "SELECT id, role, status FROM users WHERE id = ?", ROW, id);
         return rows.stream().findFirst();
     }
 
-    /** PostgreSQL TEXT[] arrays come back as java.sql.Array; turn them into a normal List. */
-    private static List<String> toList(java.sql.Array array) throws SQLException {
-        if (array == null) {
-            return List.of();
-        }
-        return Arrays.asList((String[]) array.getArray());
-    }
 }
